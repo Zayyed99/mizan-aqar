@@ -348,6 +348,28 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 .legal h2:first-child{margin-top:0}
 .legal p{font-size:16px;line-height:1.9;margin:0}
 .legal a{color:var(--accd)}
+
+.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.gloss div{border:1.5px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.gloss b{font-family:'Reem Kufi',sans-serif;font-size:20px;color:var(--accd)}
+.gloss span{font-size:15px;line-height:1.7}
+.gloss em{font-style:normal;font-size:13.5px;color:var(--mute);background:var(--panel);border-radius:8px;padding:6px 10px}
+@media(max-width:600px){.gloss{grid-template-columns:minmax(0,1fr)}}
+#guide h2{margin:6px 0 12px}
+.q3{margin:0 0 28px;padding:0 22px 0 0;display:flex;flex-direction:column;gap:10px;font-size:15.5px;line-height:1.8}
+.q3 em{font-style:normal;color:var(--accd);font-weight:600}
+.verd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.verd div{border-radius:var(--r);padding:14px;border:1.5px solid var(--line);border-top-width:6px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;line-height:1.7}
+.verd b{font-size:16px}
+.verd .v1{border-top-color:#1A7D55}.verd .v1 b{color:#1A7D55}
+.verd .v2{border-top-color:#C9A227}.verd .v2 b{color:light-dark(#7A5F06,#E3C45A)}
+.verd .v3{border-top-color:#B4541F}.verd .v3 b{color:light-dark(#9A4A1E,#E8915F)}
+@media(max-width:600px){.verd{grid-template-columns:minmax(0,1fr)}}
+.gnote{font-size:13.5px;color:var(--mute);margin:18px 0 0}
+.gnote a{color:var(--accd)}
+.cta3{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cta3 a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--acc);color:#fff}
+.cta3 a+a{background:none;color:var(--ink);border:1.5px solid var(--line)}
 </style>
 </head>
 <body>
@@ -372,7 +394,7 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 <a href="#villa"><b>عندي أرض وأبي أبني فلل</b><span>كم تكلف، وكم تربح، وكم تدفع في الأرض</span></a>
 <a href="#calc"><b>كم تسوى أرض معينة؟</b><span>اختر الحي والمساحة، وقارن بسعر العرض</span></a>
 </div>
-<p class="trust">مبني على صفقات وزارة العدل في 112 حي بالرياض، من يوليو 2024 إلى يونيو 2026 · <a href="#about">من نحن</a></p>
+<p class="trust">مبني على صفقات وزارة العدل في 112 حي بالرياض، من يوليو 2024 إلى يونيو 2026 · <a href="#guide">أول مرة؟ اقرأ الدليل السريع</a> · <a href="#about">من نحن</a></p>
 </div></section>
 
 <header class="phead" data-view="map"><div class="wrap">
@@ -444,7 +466,7 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 <header class="phead" data-view="calc"><div class="wrap">
 <p class="pk"><i></i>حاسبة</p>
 <h1>تقدير أرض</h1>
-<p class="pd">اختر الحي والمساحة، ونعطيك تقدير استرشادي لقيمة السوق من الصفقات المشابهة، والقيمة اللي يتحملها مشروعك، ونقارنها بسعر العرض.</p>
+<p class="pd">اختر الحي والمساحة، ونعطيك تقدير استرشادي لقيمة السوق من الصفقات المشابهة، والقيمة اللي يتحملها مشروعك، ونقارنها بسعر العرض. <a href="#guide" style="color:var(--mint)">أول مرة؟ اقرأ الدليل</a></p>
 </div></header>
 <main class="band" id="calc" data-view="calc"><div class="wrap grid">
 <form id="f" autocomplete="off" data-mode="sale">
@@ -576,7 +598,7 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 <p class="pd">أدوات إضافية، وطريقة الحساب، ومصادر البيانات، وكيف تتواصل معنا.</p>
 </div></header>
 <section class="band" id="more" data-view="more"><div class="wrap narrow">
-<ul class="menu"><li><a href="#rank"><span><b>ترتيب الأراضي المعروضة</b><small>الصق قائمة أراضي من الإعلانات ونرتبها لك كفرص</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#method"><span><b>كيف تنحسب</b><small>طريقة الحساب، ودقة التقديرات، وحدودها</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#about"><span><b>من نحن</b><small>وش ميزان عقار، ومبادئنا في استخدام البيانات</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#sources"><span><b>مصادر البيانات</b><small>من وين الأرقام، وتراخيصها</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#fb"><span><b>أرسل رأيك</b><small>عندك خبرة في حي؟ صحح لنا الأرقام</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#privacy"><span><b>سياسة الخصوصية</b><small>وش نجمع، والجواب: لا شي تقريبا</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#terms"><span><b>شروط الاستخدام</b><small>حدود الأداة ومسؤوليتها</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li></ul>
+<ul class="menu"><li><a href="#guide"><span><b>أول مرة؟ دليل سريع</b><small>أربع كلمات تفهم فيها أرقام ميزان</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#rank"><span><b>ترتيب الأراضي المعروضة</b><small>الصق قائمة أراضي من الإعلانات ونرتبها لك كفرص</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#method"><span><b>كيف تنحسب</b><small>طريقة الحساب، ودقة التقديرات، وحدودها</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#about"><span><b>من نحن</b><small>وش ميزان عقار، ومبادئنا في استخدام البيانات</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#sources"><span><b>مصادر البيانات</b><small>من وين الأرقام، وتراخيصها</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#fb"><span><b>أرسل رأيك</b><small>عندك خبرة في حي؟ صحح لنا الأرقام</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#privacy"><span><b>سياسة الخصوصية</b><small>وش نجمع، والجواب: لا شي تقريبا</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li><li><a href="#terms"><span><b>شروط الاستخدام</b><small>حدود الأداة ومسؤوليتها</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a></li></ul>
 </div></section>
 <header class="phead" data-view="about"><div class="wrap">
 <a class="back" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>المزيد</a>
@@ -605,6 +627,34 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 <li><b>حدود الأحياء:</b> مشروع homaily/Saudi-Arabia-Regions-Cities-and-Districts برخصة GPL-2.0، بعد تبسيط الأشكال. الحدود تقريبية وتجريبية.</li>
 </ul>
 <p class="note">عندك ملاحظة أو خبرة في حي معين؟ <a href="#fb">أرسل لنا رأيك</a>.</p>
+</div></section>
+<header class="phead" data-view="guide"><div class="wrap">
+<a class="back" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>المزيد</a>
+<p class="pk"><i></i>دليل سريع</p>
+<h1>أول مرة؟ أربع كلمات تكفيك</h1>
+<p class="pd">ما تحتاج تكون عقاري. هذي الكلمات اللي تحتاجها عشان تفهم أرقام ميزان، وكيف تقرأها.</p>
+</div></header>
+<section class="band" id="guide" data-view="guide"><div class="wrap narrow">
+<div class="gloss">
+<div><b>سعر المتر</b><span>سعر الأرض كاملة مقسوم على مساحتها.</span><em>أرض 1,000 م² بـ5 مليون = 5,000 ريال للمتر</em></div>
+<div><b>مسطح البناء</b><span>كل الأمتار اللي تبنيها في كل الأدوار.</span><em>أرض 1,000 م² وتبني دورين = أكثر من 1,000 م² بناء</em></div>
+<div><b>الإيجار الصافي</b><span>اللي يدخل جيبك فعلا بعد الشقق الفاضية والصيانة.</span><em>إيجار 280 ألف − مصاريف 40 ألف = 240 ألف صافي</em></div>
+<div><b>العائد</b><span>كم يرجع لك كل سنة من كل 100 ريال دفعتها.</span><em>عائد 3% = كل 100 ريال ترجع لك 3 ريال بالسنة</em></div>
+</div>
+<h2>ميزان يجاوبك على ثلاث أسئلة</h2>
+<ol class="q3">
+<li><b>بكم تنباع؟</b> نشوف بكم باع الجيران أراضيهم في نفس الحي. هذا <em>سعر السوق</em>.</li>
+<li><b>كم أقدر أدفع؟</b> لو بنيت وبعت: البيع ناقص البناء والمصاريف وربحك، واللي يبقى هو أعلى سعر تدفعه في الأرض. هذي <em>قيمة مشروعك</em>.</li>
+<li><b>كم تستاهل؟</b> لو بنيت وأجرت: قيمة العمارة من إيجارها، ناقص البناء. هذي <em>القيمة من الإيجار</em>.</li>
+</ol>
+<h2>وكيف تقرأ الأجوبة</h2>
+<div class="verd">
+<div class="v1"><b>فرصة</b><span>الإيجار يقول الأرض تستاهل أكثر من سعر السوق.</span></div>
+<div class="v2"><b>سعر عادل</b><span>الأجوبة الثلاثة قريبة من بعض.</span></div>
+<div class="v3"><b>لا تشتري لهالمشروع</b><span>مشروعك يتحمل أقل من سعر السوق. فاوض أو غير المشروع.</span></div>
+</div>
+<p class="gnote">الأرقام كلها تقديرية تساعدك في القرار، ومو بديل عن تقييم مقيم معتمد. التفاصيل في <a href="#method">كيف تنحسب</a>.</p>
+<div class="cta3"><a href="#calc">جرب على أرض</a><a href="#villa">حاسبة مشروع فلل</a></div>
 </div></section>
 <header class="phead" data-view="privacy"><div class="wrap">
 <a class="back" href="#more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>المزيد</a>
@@ -660,7 +710,7 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 <div class="cols">
 <div><svg class="logo" role="img" aria-label="ميزان عقار" viewBox="-14.5 -86.0 353.3 113.0"><path d="M-8.5 15.0Q-4.1000000000000005 16.2 -1.2500000000000002 15.9Q1.6 15.600000000000001 3.2 14.200000000000001Q4.800000000000001 12.8 5.4 10.65Q6.0 8.5 6.0 6.0V-30.900000000000002L20.0 -34.0V6.0Q20.0 11.3 17.75 14.65Q15.5 18.0 11.9 19.55Q8.3 21.1 4.3500000000000005 21.0Q0.4 20.900000000000002 -3.05 19.35Q-6.5 17.8 -8.5 15.0Z M29.0 0.0Q29.0 0.0 28.0 -0.05Q27.0 -0.1 26.0 -0.6000000000000001Q25.0 -1.1 25.0 -2.3000000000000003V-76.9L39.0 -80.0V-14.0H47.0V0.0Z M79.0 0.0V-14.0H97.0V0.0ZM43.0 0.0V-14.0H71.0V-26.8L85.0 -34.0V-2.3000000000000003Q85.0 -1.1 84.0 -0.6000000000000001Q83.0 -0.1 82.0 -0.05Q81.0 0.0 81.0 0.0ZM68.1 -17.0Q63.5 -17.0 59.6 -19.3Q55.7 -21.6 53.35 -25.5Q51.0 -29.400000000000002 51.0 -34.0Q51.0 -38.7 53.35 -42.550000000000004Q55.7 -46.400000000000006 59.6 -48.7Q63.5 -51.0 68.2 -51.0Q72.8 -51.0 76.6 -48.7Q80.4 -46.400000000000006 82.7 -42.550000000000004Q85.0 -38.7 85.0 -34.0Q85.0 -29.3 82.7 -25.450000000000003Q80.4 -21.6 76.6 -19.3Q72.8 -17.0 68.1 -17.0ZM68.1 -31.0Q69.4 -31.0 70.2 -31.85Q71.0 -32.7 71.0 -34.0Q71.0 -35.300000000000004 70.2 -36.150000000000006Q69.4 -37.0 68.1 -37.0Q66.8 -37.0 65.9 -36.150000000000006Q65.0 -35.300000000000004 65.0 -34.0Q65.0 -32.7 65.9 -31.85Q66.8 -31.0 68.1 -31.0Z M91.0 0.0V-14.0H100.7Q100.3 -15.3 100.0 -16.9Q99.7 -18.5 99.9 -20.200000000000003Q100.1 -21.900000000000002 101.1 -23.400000000000002Q102.8 -26.1 106.0 -27.900000000000002Q109.2 -29.700000000000003 114.7 -31.200000000000003Q120.2 -32.7 128.7 -34.300000000000004L129.4 -33.4Q122.2 -30.1 119.05000000000001 -27.650000000000002Q115.9 -25.200000000000003 114.7 -23.200000000000003Q114.1 -22.200000000000003 114.25 -20.800000000000004Q114.4 -19.400000000000002 115.1 -18.400000000000002Q116.6 -16.6 118.15 -15.3Q119.7 -14.0 122.0 -14.0H146.0L140.1 0.0Z  M183.8 20.400000000000002Q180.1 20.400000000000002 176.55 19.150000000000002Q173.0 17.900000000000002 170.15 15.350000000000001Q167.3 12.8 165.65 9.0Q164.0 5.2 164.0 0.0Q164.0 -4.4 165.85 -8.4Q167.7 -12.4 170.6 -15.55Q173.5 -18.7 176.6 -20.700000000000003Q176.8 -18.8 176.3 -16.950000000000003Q175.8 -15.100000000000001 174.6 -13.5Q175.7 -13.0 176.45 -11.5Q177.2 -10.0 177.5 -8.4Q177.8 -6.800000000000001 177.5 -5.800000000000001Q176.5 -6.6000000000000005 175.5 -7.0Q174.5 -7.4 173.5 -7.4Q171.3 -7.4 169.7 -5.25Q168.1 -3.1 168.1 0.0Q168.1 4.4 169.8 7.3500000000000005Q171.5 10.3 174.2 11.700000000000001Q176.9 13.100000000000001 179.9 13.100000000000001Q183.1 13.100000000000001 186.0 11.55Q188.9 10.0 190.75 6.95Q192.6 3.9000000000000004 192.6 -0.6000000000000001Q192.6 -2.8000000000000003 191.95 -4.95Q191.3 -7.1000000000000005 190.35000000000002 -9.100000000000001Q189.4 -11.100000000000001 188.4 -12.600000000000001L195.2 -26.200000000000003Q199.0 -21.6 202.0 -15.450000000000001Q205.0 -9.3 205.0 -0.5Q205.0 6.300000000000001 201.9 11.0Q198.8 15.700000000000001 193.95 18.05Q189.1 20.400000000000002 183.8 20.400000000000002Z M233.5 -5.800000000000001Q232.9 -3.6 230.35000000000002 -1.9500000000000002Q227.8 -0.30000000000000004 224.35000000000002 0.3Q220.9 0.9 217.65 0.14999999999999997Q214.4 -0.6000000000000001 212.2 -3.05Q210.0 -5.5 210.0 -10.0V-76.9L224.0 -80.0V-10.0Q224.0 -7.5 225.1 -6.35Q226.2 -5.2 227.8 -4.95Q229.4 -4.7 231.0 -5.050000000000001Q232.6 -5.4 233.5 -5.800000000000001Z M250.9 0.0V-14.0H265.5V0.0ZM225.0 15.0Q229.4 16.2 232.25 15.9Q235.1 15.600000000000001 236.7 14.200000000000001Q238.3 12.8 238.9 10.65Q239.5 8.5 239.5 6.0V-30.900000000000002L253.5 -34.0V6.0Q253.5 11.3 251.25 14.65Q249.0 18.0 245.4 19.55Q241.8 21.1 237.85000000000002 21.0Q233.9 20.900000000000002 230.45 19.35Q227.0 17.8 225.0 15.0Z M273.5 0.0V-14.0H295.5V0.0ZM261.5 0.0V-14.0H269.5V-30.900000000000002L283.5 -34.0V-2.3000000000000003Q283.5 -1.1 282.5 -0.6000000000000001Q281.5 -0.1 280.5 -0.05Q279.5 0.0 279.5 0.0Z M291.5 0.0V-14.0H311.5L316.2 0.0ZM315.9 0.0Q311.3 0.0 307.4 -2.3000000000000003Q303.5 -4.6000000000000005 301.15 -8.5Q298.8 -12.4 298.8 -17.0Q298.8 -21.700000000000003 301.15 -25.550000000000004Q303.5 -29.400000000000002 307.4 -31.700000000000003Q311.3 -34.0 316.0 -34.0Q320.6 -34.0 324.4 -31.700000000000003Q328.2 -29.400000000000002 330.5 -25.550000000000004Q332.8 -21.700000000000003 332.8 -17.0Q332.8 -12.3 330.5 -8.450000000000001Q328.2 -4.6000000000000005 324.4 -2.3000000000000003Q320.6 0.0 315.9 0.0ZM315.9 -14.0Q317.2 -14.0 318.0 -14.850000000000001Q318.8 -15.700000000000001 318.8 -17.0Q318.8 -18.3 318.0 -19.15Q317.2 -20.0 315.9 -20.0Q314.6 -20.0 313.70000000000005 -19.15Q312.8 -18.3 312.8 -17.0Q312.8 -15.700000000000001 313.70000000000005 -14.850000000000001Q314.6 -14.0 315.9 -14.0Z" fill="var(--ink)"/><rect x="55.0" y="-65.7" width="11.4" height="11.4" fill="var(--acc)"/><rect x="69.5" y="-65.7" width="11.4" height="11.4" fill="var(--acc)"/><rect x="178.8" y="-45.7" width="11.4" height="11.4" fill="var(--acc)"/><rect x="240.8" y="-55.7" width="11.4" height="11.4" fill="var(--acc)"/><rect x="258.8" y="9.3" width="11.4" height="11.4" fill="var(--acc)"/><rect x="273.3" y="9.3" width="11.4" height="11.4" fill="var(--acc)"/></svg><p>قيمة الأرض الحقيقية، قبل ما تشتري.</p><p>النتائج تقديرية للمساعدة في القرار، ولا تغني عن تقييم مقيم معتمد من الهيئة السعودية للمقيمين المعتمدين.</p></div>
 <div><h3>الأدوات</h3><ul><li><a href="#map">أفضل الأحياء</a></li><li><a href="#villa">حاسبة مشروع فلل</a></li><li><a href="#calc">تقدير أرض</a></li><li><a href="#rank">ترتيب الأراضي المعروضة</a></li></ul></div>
-<div><h3>عن ميزان عقار</h3><ul><li><a href="#about">من نحن</a></li><li><a href="#method">كيف تنحسب</a></li><li><a href="#sources">مصادر البيانات</a></li><li><a href="#fb">أرسل رأيك</a></li><li><a href="#privacy">سياسة الخصوصية</a></li><li><a href="#terms">شروط الاستخدام</a></li></ul></div>
+<div><h3>عن ميزان عقار</h3><ul><li><a href="#guide">دليل سريع للمبتدئين</a></li><li><a href="#about">من نحن</a></li><li><a href="#method">كيف تنحسب</a></li><li><a href="#sources">مصادر البيانات</a></li><li><a href="#fb">أرسل رأيك</a></li><li><a href="#privacy">سياسة الخصوصية</a></li><li><a href="#terms">شروط الاستخدام</a></li></ul></div>
 </div>
 <p class="copy">© 2026 ميزان عقار · نسخة تجريبية · البيانات من وزارة العدل والهيئة العامة للعقار برخصة <a href="https://open.data.gov.sa/en/pages/policies/license">البيانات المفتوحة</a></p>
 </div></footer>
@@ -1045,9 +1095,9 @@ if(window.IntersectionObserver&&f&&rt){new IntersectionObserver(e=>{fv=e[0].isIn
 </script>
 <script>
 (function(){
-const V={home:1,map:1,villa:1,calc:1,more:1,rank:1,method:1,about:1,fb:1,privacy:1,terms:1};
-const G={rank:'more',method:'more',about:'more',fb:'more',privacy:'more',terms:'more'};
-const T={home:'تقدير أسعار الأراضي في الرياض',map:'أفضل الأحياء',villa:'حاسبة مشروع فلل',calc:'تقدير أرض',more:'المزيد',rank:'ترتيب الأراضي',method:'كيف تنحسب',about:'من نحن',fb:'أرسل رأيك',privacy:'سياسة الخصوصية',terms:'شروط الاستخدام'};
+const V={home:1,map:1,villa:1,calc:1,more:1,rank:1,method:1,about:1,fb:1,privacy:1,terms:1,guide:1};
+const G={rank:'more',method:'more',about:'more',fb:'more',privacy:'more',terms:'more',guide:'more'};
+const T={home:'تقدير أسعار الأراضي في الرياض',map:'أفضل الأحياء',villa:'حاسبة مشروع فلل',calc:'تقدير أرض',more:'المزيد',rank:'ترتيب الأراضي',method:'كيف تنحسب',about:'من نحن',fb:'أرسل رأيك',privacy:'سياسة الخصوصية',terms:'شروط الاستخدام',guide:'دليل سريع'};
 function route(){
  const h=(location.hash||'#home').slice(1);let v=h,el=null;
  if(!V[h]){el=document.getElementById(h);const w=el&&el.closest('[data-view]');v=w?w.dataset.view:'home';}
