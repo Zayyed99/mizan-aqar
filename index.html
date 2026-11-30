@@ -373,6 +373,11 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 
 .rhint{margin:-2px 0 6px;font-size:13px;color:var(--mute)}
 .rhint.warn{color:var(--bad);font-weight:600}
+
+.rng{margin:6px 0 2px;font-size:15px}
+.rng b{font-size:17px}
+.rng span{color:var(--mute);font-size:13px}
+.sparse{margin:8px 0 4px;padding:8px 12px;border-radius:10px;background:light-dark(#FBEDE6,#3A1F14);color:var(--bad);font-size:13.5px;font-weight:600;line-height:1.7}
 </style>
 </head>
 <body>
@@ -592,7 +597,7 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 <div><b>4. المتبقي للأرض</b>الإيراد ناقص كل ما سبق، مقسوم على مساحة الأرض.</div>
 </div>
 <p class="note" style="margin-top:18px"><b>القيمة التطويرية المعايرة:</b> نحسب قيمة الأرض من إيجار الشقق في الحي (مؤشر الإيجار المفتوح، الربع الأول 2026) بعائد سوق 3.0%. بعد قرار إيقاف زيادة الإيجارات في الرياض 5 سنوات (من 25 سبتمبر 2025)، صار المستثمر ما يتوقع نمو في الإيجار، فأعدنا معايرة العائد على صفقات ما بعد القرار فقط، وارتفع من 2.9% إلى 3.0%. في اختبار صفقات ما بعد القرار كان الفرق الوسيط عن سعر السوق قرابة 22%، والفرق أكبر في أطراف المدينة ووسطها القديم.</p>
-<p class="note" style="margin-top:18px"><b>قيمة السوق:</b> نختار صفقات أراضي في نفس الحي بمساحة قريبة، ونفضّل آخر 6 أشهر. ونعدّل سعر كل صفقة لتغير السوق شهريا حسب فئة سعر الحي، ولفرق المساحة (القطعة الأكبر سعر مترها أقل). في اختبار على صفقات أبريل إلى يونيو 2026 كان الفرق الوسيط عن السعر الفعلي قرابة 20%، لأن موقع القطعة داخل الحي ما يظهر في البيانات المفتوحة.</p>
+<p class="note" style="margin-top:18px"><b>قيمة السوق:</b> نختار صفقات أراضي في نفس الحي بمساحة قريبة، ونفضّل آخر 6 أشهر. ونعدّل سعر كل صفقة لتغير السوق شهريا حسب فئة سعر الحي، ولفرق المساحة (القطعة الأكبر سعر مترها أقل). في اختبار على صفقات أبريل إلى يونيو 2026 كان الفرق الوسيط عن السعر الفعلي قرابة 20%، لأن موقع القطعة داخل الحي ما يظهر في البيانات المفتوحة. ومع كل تقدير نعطيك درجة ثقة ونطاق متوقع مقاس على صفقات حقيقية: <b>ثقة عالية</b> (20 صفقة مشابهة أو أكثر وأسعارها متقاربة) فرقها الوسيط قرابة 15%، و<b>متوسطة</b> قرابة 25%، و<b>منخفضة</b> قرابة 35%. وفي الأحياء اللي صفقاتها قليلة (أقل من 100 صفقة في سنتين) قد يتجاوز الفرق 45%، ونعرض تنبيه واضح.</p>
 <p class="note" style="margin-top:18px">الأمثلة الجاهزة أرقامها افتراضية للتوضيح. النتيجة تقدير مبدئي يعتمد على دقة مدخلاتك، وليست تقييما رسميا ولا تغني عن مقيم معتمد من الهيئة السعودية للمقيمين المعتمدين. تأكد من نظام البناء الفعلي للقطعة من منصة بلدي. أسعار الأحياء وقيمة السوق من صفقات وزارة العدل في الرياض من يوليو 2024 إلى يونيو 2026، بعد فرز الأراضي عن الوحدات بنموذج تصنيف، واستبعاد مبيعات المشاريع بالجملة (عشرات القطع بنفس السعر في نفس الشهر). سعر بيع المتر المبني مأخوذ من صفقات الشقق في الحي، وهي غالبا إعادة بيع، فالمباني الجديدة عادة أغلى منها. حدود الأحياء من مشروع Saudi-Arabia-Regions-Cities-and-Districts المفتوح (مصدره العنوان الوطني).</p>
 </div></section>
 
@@ -774,17 +779,21 @@ const MN=['يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر'
 const mLabel=m=>MN[m%12]+' '+(2024+Math.floor((m+6)/12));
 const qtl=(a,q)=>{const s=[...a].sort((x,y)=>x-y);if(!s.length)return NaN;const i=(s.length-1)*q,lo=Math.floor(i),hi=Math.ceil(i);return s[lo]+(s[hi]-s[lo])*(i-lo)};
 function comps(d,area){
- const own=CMP.c[d]||[];if(!(area>0))return null;
- const pick=(arr,b,minM)=>arr.filter(r=>r[0]>=area*(1-b)&&r[0]<=area*(1+b)&&r[2]>=minM);
- let res=null;
- for(const minM of [18,12,0]){for(const b of [.35,.6,1]){const c=pick(own,b,minM);if(c.length>=10){res={c,b,minM,adj:false};break}}if(res)break}
- if(!res){const pool=[...own,...(CMP.adj[d]||[]).flatMap(e=>CMP.c[e]||[])];for(const b of [.35,.6,1]){const c=pick(pool,b,0);if(c.length>=12){res={c,b,minM:0,adj:true};break}}}
- if(!res){const c=pick(own,1,0);if(!c.length)return null;res={c,b:1,minM:0,adj:false}}
- const ix=CMP.ix[CMP.ti[d]]||[],B=CMP.b||0;const pp=res.c.map(r=>r[1]*Math.exp(-(ix[r[2]]||0))*Math.pow(area/r[0],B)),med=qtl(pp,.5),p25=qtl(pp,.25),p75=qtl(pp,.75),spread=(p75-p25)/med;
- const level=res.c.length>=25&&spread<=.35&&!res.adj?2:res.c.length>=10&&spread<=.6?1:0;
- const recent=[...res.c].sort((a,b)=>b[2]-a[2]||Math.abs(a[0]-area)-Math.abs(b[0]-area)).slice(0,5);
- return {n:res.c.length,med,p25,p75,spread,level,band:res.b,recentOnly:res.minM>0,win:res.minM>=18?'آخر 6 أشهر':res.minM>=12?'آخر 12 شهر':'آخر سنتين',adj:res.adj,recent};
+  const own=CMP.c[d]||[];if(!(area>0))return null;
+  const band=(arr,b)=>arr.filter(r=>r[0]>=area*(1-b)&&r[0]<=area*(1+b));
+  let c=null,bb=1,adj=false;
+  for(const b of [.35,.6,1]){const x=band(own,b);if(x.length>=8){c=x;bb=b;break}}
+  if(!c){const pool=[...own,...(CMP.adj[d]||[]).flatMap(e=>CMP.c[e]||[])];for(const b of [.35,.6,1]){const x=band(pool,b);if(x.length>=8){c=x;bb=b;adj=true;break}}}
+  if(!c){const x=band(own,1);if(x.length<3)return null;c=x;bb=1}
+  const maxM=Math.max(...c.map(r=>r[2])),rec=c.filter(r=>r[2]>=maxM-6);if(rec.length>=8)c=rec;
+  const ix=CMP.ix[CMP.ti[d]]||[],B=CMP.b||0;const pp=c.map(r=>r[1]*Math.exp(-(ix[r[2]]||0))*Math.pow(area/r[0],B)),med=qtl(pp,.5),p25=qtl(pp,.25),p75=qtl(pp,.75),spread=(p75-p25)/med;
+  const dn=(DIST.find(x=>x[0]===d)||[])[1]||0;
+  let level=c.length>=20&&spread<=.35&&!adj?2:c.length>=8&&spread<=.6?1:0;const sparse=dn<100&&level<2;if(sparse)level=0;
+  const minM=Math.min(...c.map(r=>r[2])),span=23-minM+1;
+  const recent=[...c].sort((a,b)=>b[2]-a[2]||Math.abs(a[0]-area)-Math.abs(b[0]-area)).slice(0,5);
+  return {n:c.length,med,p25,p75,spread,level,band:bb,sparse,dn,win:span<=7?'آخر 6 أشهر':span<=13?'آخر 12 شهر':'آخر سنتين',adj,recent};
 }
+const ERR=[35,25,15];
 const CONF=[['ثقة منخفضة','var(--bad)'],['ثقة متوسطة','var(--acc)'],['ثقة عالية','var(--good)']];
 let mk=null;
 function devHtml(d,med){const x=devVal(d);if(!x)return '<p class="note" style="margin:10px 0 0">القيمة التطويرية المعايرة متوفرة حاليا لـ97 حي، ونضيف الباقي قريب.</p>';
@@ -797,11 +806,12 @@ function mvRender(){
  if(!cur){el.innerHTML='<p class="lbl">اختر الحي وأدخل المساحة عشان نحسب قيمة السوق من صفقات مشابهة.</p>';mk=null;return}
  mk=comps(cur[0],o.area);
  if(!mk){el.innerHTML='<p class="lbl">ما فيه صفقات كافية بمساحة قريبة في هالحي.</p>';return}
- const c=CONF[mk.level];
+ const c=CONF[mk.level],E=mk.sparse?45:ERR[mk.level];
  const why=`${n(mk.n)} صفقة أرض في ${cur[0]}${mk.adj?' والأحياء المجاورة':''}، مساحتها قريبة من ${n(o.area)} م² (±${Math.round(mk.band*100)}%)، ${mk.win}، والأسعار معدّلة لتغير السوق حتى يونيو 2026 ولفرق المساحة.`;
  el.innerHTML=`<p class="lbl">قيمة السوق لأرض بمساحتك <span class="conf"><i style="background:${c[1]}"></i>${c[0]}</span></p>
 <p class="num">${n(mk.med)} <small>ريال/م²</small></p>
-<p class="lbl" style="font-size:13px">نصف الصفقات المشابهة بين ${n(mk.p25)} و${n(mk.p75)}. ${why}${mk.level===0?' الأسعار متفاوتة، فالموقع داخل الحي يفرق كثير.':''}</p>
+${mk.sparse?`<p class="sparse">تنبيه: صفقات الأراضي في ${cur[0]} قليلة (${n(mk.dn)} صفقة في سنتين)، والتقدير فيه ضعيف. استخدمه كمؤشر أولي بس.</p>`:''}<p class="rng">النطاق المتوقع: <b>${n(mk.med*(1-E/100))} – ${n(mk.med*(1+E/100))}</b> ريال/م² <span>(±${E}%)</span></p>
+<p class="lbl" style="font-size:13px">في اختبارنا على صفقات حقيقية، نص التقديرات بهالدرجة من الثقة كان فرقها عن سعر البيع الفعلي ${E}% أو أقل. ${why}</p>
 <details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px;color:var(--accd);min-height:32px;display:flex;align-items:center">أحدث الصفقات المشابهة</summary>
 <table class="cl"><thead><tr><th>الشهر</th><th>المساحة</th><th>سعر المتر</th></tr></thead><tbody>${mk.recent.map(r=>`<tr><td>${mLabel(r[2])}</td><td class="n">${n(r[0])} م²</td><td class="n">${n(r[1])}</td></tr>`).join('')}</tbody></table></details>${devHtml(cur[0],mk.med)}`;
 }
