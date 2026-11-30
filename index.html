@@ -370,6 +370,9 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 .cta3{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .cta3 a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--acc);color:#fff}
 .cta3 a+a{background:none;color:var(--ink);border:1.5px solid var(--line)}
+
+.rhint{margin:-2px 0 6px;font-size:13px;color:var(--mute)}
+.rhint.warn{color:var(--bad);font-weight:600}
 </style>
 </head>
 <body>
@@ -478,6 +481,8 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 <div class="modes" role="group" aria-label="نوع المشروع"><button type="button" id="mdSale" aria-pressed="true">بناء وبيع</button><button type="button" id="mdRent" aria-pressed="false">بناء وتأجير</button></div>
 <div class="simple"><div class="row"><label for="area">مساحة الأرض</label><div class="in"><input id="area" type="number" inputmode="decimal" min="0"><span>م²</span></div></div>
 <div class="row"><label for="ask">سعر المتر المعروض<small>اختياري، عشان نقارن</small></label><div class="in"><input id="ask" type="number" inputmode="decimal" min="0"><span>ريال</span></div></div>
+<div class="row m-rent"><label for="rent">الإيجار السنوي للوحدة<small>اكتب إيجار الشقة اللي تعرفه في الحي، الرقم الموجود مثال</small></label><div class="in"><input id="rent" type="number" inputmode="decimal" min="0"><span>ريال</span></div></div>
+<p class="rhint m-rent" id="rentm" aria-live="polite"></p>
 </div>
 <details class="adv"><summary>عدل الافتراضات <small>نظام البناء والتكاليف والربح، اختياري</small></summary>
 <div class="presets" aria-label="أمثلة جاهزة">
@@ -497,7 +502,6 @@ footer.ft{background:var(--deep);border-top:0;color:var(--mist)}
 <div class="row m-sale"><label for="sale">سعر البيع للمتر المبني<small>من صفقات وعروض الحي</small></label><div class="in"><input id="sale" type="number" inputmode="decimal" min="0"><span>ريال</span></div></div>
 <div class="row"><label for="build">تكلفة البناء للمتر<small>عظم وتشطيب</small></label><div class="in"><input id="build" type="number" inputmode="decimal" min="0"><span>ريال</span></div></div>
 <div class="row m-rent"><label for="usz">متوسط مساحة الوحدة<small>تقريبا 85% من المبني قابل للتأجير</small></label><div class="in"><input id="usz" type="number" inputmode="decimal" min="0"><span>م²</span></div></div>
-<div class="row m-rent"><label for="rent">الإيجار السنوي للوحدة<small>اكتب إيجار الشقة اللي تعرفه في الحي، الرقم الموجود مثال</small></label><div class="in"><input id="rent" type="number" inputmode="decimal" min="0"><span>ريال</span></div></div>
 <div class="row m-rent"><label for="occ">نسبة الإشغال</label><div class="in"><input id="occ" type="number" inputmode="decimal" min="0" max="100"><span>%</span></div></div>
 <div class="row m-rent"><label for="opex">مصاريف التشغيل والصيانة<small>من الإيجار المحصل</small></label><div class="in"><input id="opex" type="number" inputmode="decimal" min="0"><span>%</span></div></div>
 <div class="row"><label for="soft">تكاليف أخرى<small class="m-sale">تصميم، رخص، تسويق، تمويل، من الإيراد</small><small class="m-rent">تصميم، رخص، تمويل، من تكلفة البناء</small></label><div class="in"><input id="soft" type="number" inputmode="decimal" min="0"><span>%</span></div></div>
@@ -1218,6 +1222,15 @@ addEventListener('hashchange',()=>{setTimeout(()=>{if(!host.hidden&&!running){ru
 loop();
 })();
 
+</script>
+<script>
+(function(){const r=document.getElementById('rent'),h=document.getElementById('rentm');if(!r||!h)return;let last=null;
+function upd(){const v=+r.value||0;if(v===last)return;last=v;
+ if(!v){h.textContent='';h.classList.remove('warn');return}
+ const m=Math.round(v/12).toLocaleString('en-US');
+ if(v<12000){h.textContent='يبدو إنك كتبت الإيجار الشهري. الخانة تبي إيجار السنة كاملة، يعني '+(v*12).toLocaleString('en-US')+' ريال إذا كان هذا الشهري.';h.classList.add('warn')}
+ else{h.textContent='يعني قرابة '+m+' ريال بالشهر للشقة';h.classList.remove('warn')}}
+r.addEventListener('input',upd);setInterval(upd,600);upd();})();
 </script>
 </body>
 </html>
